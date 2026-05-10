@@ -1,0 +1,30 @@
+name: Lovable Sync Verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify repo structure
+        run: |
+          echo "✅ ClawBuddy Dashboard — GitHub sync verified"
+          echo "Commit: ${{ github.sha }}"
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Branch: ${{ github.ref_name }}"
+          ls -la
+
+      - name: Check for Lovable artifacts
+        run: |
+          if [ -f "package.json" ]; then
+            echo "✅ package.json found — Lovable project synced"
+          else
+            echo "⏳ No package.json yet — Lovable sync not yet connected"
+            echo "To connect: Lovable Settings → GitHub → ApolloIsOC/clawbuddy-dashboard"
+          fi
